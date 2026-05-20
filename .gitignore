@@ -1,2 +1,23 @@
 .DS_Store
 .claude/settings.local.json
+
+# APIキー類
+.env
+.env.local
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node (Remotion等)
+node_modules/
+
+# 作品の生成アセット (重バイナリ。manifest.jsonとinputsだけgit管理)
+productions/**/10_references/
+productions/**/20_cut_images/
+productions/**/30_cut_videos/
+productions/**/40_audio/
+productions/**/50_edit/
+productions/**/90_final/
+productions/**/manifest.json.lock

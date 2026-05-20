@@ -1,0 +1,1326 @@
+# ========================================
+# 画像プロンプト一覧
+# 作品: 大将軍の初陣 第1話「犬」
+# 総カット数: 29 (単独 25 + グループ G1: 2 shots + グループ G2: 2 shots)
+# スタイル: photorealistic
+# アスペクト比: 9:16
+#
+# 重要規律 (project memory: feedback_protagonist_face.md):
+#   shoma 出演カットの prompt 本文には顔・髪・目・表情・年齢・人種を一切記述しない。
+#   Identity Stack で source_faces を multi-ref 注入するため、テキスト顔記述は model を迷わせる。
+#   表情/感情は身体描写（震え・姿勢・呼吸・手の動き）で代替する。
+#   chun も同方針で統一（顔記述しない）。
+# ========================================
+
+cuts:
+
+# ============ S1: つかむ (4 cuts) ============
+
+- cut_number: "1-S1-C1"
+  scene: "Muddy hand polishing a leather shoe in a dark slave quarter"
+  duration_sec: 3
+  camera_angle: ECU
+  phase_id: phase_01_slave
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_01_slave>>>"
+        file: "10_references/characters/shoma__phase_01_slave.png"
+    location:
+      tag: "<<<location:loc_01_slave_quarters>>>"
+      file: "10_references/locations/loc_01_slave_quarters.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>> <<<location:loc_01_slave_quarters>>>
+      extreme close-up of a single muddy hand resting on a worn leather shoe,
+      cracked nails and old scars on knuckles, hand trembling faintly,
+      tight ECU framing - hand and shoe only, face not visible,
+      shallow depth of field, single thin beam of dim window light isolating the hand,
+      photorealistic, 9:16
+    negative_prompt: "face, head, full body, multiple people, bright daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>> <<<location:loc_01_slave_quarters>>>
+      extreme close-up of the same muddy hand mid-stroke polishing the leather shoe,
+      cloth pressed against the leather, hand pauses briefly,
+      shallow depth of field, beam of light slightly shifted across the hand,
+      photorealistic, 9:16
+    negative_prompt: "face, head, full body, multiple people, bright daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_01_slave_quarters
+    reuse_from: null
+    light_override: null
+  notes: "INSERT級ECU。手と靴のみ。顔は絶対に映さない。冒頭の暗転からのフェードイン。"
+
+- cut_number: "1-S1-C2"
+  scene: "Full body of slave figure kneeling in earthen slave quarters, face in shadow"
+  duration_sec: 2
+  camera_angle: "MS (slight high angle)"
+  phase_id: phase_01_slave
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_01_slave>>>"
+        file: "10_references/characters/shoma__phase_01_slave.png"
+    location:
+      tag: "<<<location:loc_01_slave_quarters>>>"
+      file: "10_references/locations/loc_01_slave_quarters.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>> <<<location:loc_01_slave_quarters>>>
+      full body kneeling on the earthen floor, hunched posture, head bowed deeply
+      so the face stays in shadow, polishing a shoe between the knees,
+      figure positioned in the lower portion of the frame, small against the dark room,
+      MS slight high-angle composition, narrow window light grazing only the back,
+      photorealistic, 9:16
+    negative_prompt: "face visible, frontal face, multiple people, bright daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>> <<<location:loc_01_slave_quarters>>>
+      same full body kneeling pose, slight forward lean continuing the polishing motion,
+      head still bowed in shadow, lower frame composition unchanged,
+      MS slight high-angle, light along the back unchanged,
+      photorealistic, 9:16
+    negative_prompt: "face visible, frontal face, multiple people, bright daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_01_slave_quarters
+    reuse_from: "1-S1-C1"
+    light_override: null
+  notes: "C1の手から引いた全身。顔は影に沈ませて見せない（演出上）。"
+
+- cut_number: "1-S1-C3"
+  scene: "Booted foot kicks the slave figure in the side; another hand grabs hair and pushes face into a bucket"
+  duration_sec: 3
+  camera_angle: "CU → INSERT"
+  phase_id: phase_01_slave
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_01_slave>>>"
+        file: "10_references/characters/shoma__phase_01_slave.png"
+    location:
+      tag: "<<<location:loc_01_slave_quarters>>>"
+      file: "10_references/locations/loc_01_slave_quarters.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>> <<<location:loc_01_slave_quarters>>>
+      tight CU of a leather boot connecting with a torso in a hemp robe,
+      attacker visible only as a leg from off-frame, the slave figure folding from the impact,
+      a wooden bucket of muddy water in the foreground, dim window light,
+      shallow depth of field, focus on the impact point,
+      photorealistic, 9:16
+    negative_prompt: "attacker face, attacker full body, modern boots, bright lighting, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>> <<<location:loc_01_slave_quarters>>>
+      INSERT shot - top of a head being shoved down into the muddy water of the bucket,
+      a disembodied gripping hand visible on the back of the head,
+      water surface breaking with a violent splash,
+      face not legible through the water and shadow,
+      shallow depth of field, dim cold light,
+      photorealistic, 9:16
+    negative_prompt: "attacker face visible, victim face clear, bright lighting, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_01_slave_quarters
+    reuse_from: "1-S1-C1"
+    light_override: null
+  notes: "暴力の急転。攻撃者は手足のみ可視（脇役のキャラref不要）。匠瞬の顔は水と影で読めない。"
+
+- cut_number: "1-S1-C4"
+  scene: "ECU on slave figure's eyes after rising from muddy water, then pan down to hand picking up the shoe"
+  duration_sec: 4
+  camera_angle: ECU
+  phase_id: phase_01_slave
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_01_slave>>>"
+        file: "10_references/characters/shoma__phase_01_slave.png"
+    location:
+      tag: "<<<location:loc_01_slave_quarters>>>"
+      file: "10_references/locations/loc_01_slave_quarters.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>> <<<location:loc_01_slave_quarters>>>
+      extreme close-up portrait, head lifted just out of the muddy water surface,
+      water droplets streaking down the cheeks and jawline,
+      head held very still, no movement, body completely motionless,
+      shallow depth of field, single thin window beam catching the wet skin and hair,
+      photorealistic, 9:16
+    negative_prompt: "smile, frown, dramatic expression, multiple people, bright daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>> <<<location:loc_01_slave_quarters>>>
+      ECU pan-down composition - tight shot of a muddy hand reaching down to pick up the leather shoe again,
+      fingers closing slowly around the leather, body posture indicating quiet resignation,
+      shallow depth of field, dim window light unchanged,
+      photorealistic, 9:16
+    negative_prompt: "face dominant, multiple people, bright daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_01_slave_quarters
+    reuse_from: "1-S1-C1"
+    light_override: null
+  notes: "顔 identity 検証の最重要カット。ECUで匠瞬の顔が大写しになる。Identity Stack で source_faces を必ず注入。表情の言語化禁止 — 静止と濡れた肌で語らせる。"
+
+
+# ============ S2: 追い込む (6 cuts) ============
+
+- cut_number: "1-S2-C1"
+  scene: "Master figure's backlit silhouette and recruiter exchange silver coins; slave figure crouched in lower corner"
+  duration_sec: 3
+  camera_angle: MS
+  phase_id: phase_01_slave
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_01_slave>>>"
+        file: "10_references/characters/shoma__phase_01_slave.png"
+    location: null
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>>
+      MS at the gate of a noble's mansion in ancient China,
+      strong backlight from outside the gate creates two backlit silhouettes occupying the upper half of the frame -
+      an older standing master figure pointing his arm forward, a recruiter figure beside him,
+      the slave figure shown small and crouched in the lower corner of the frame,
+      heavy contrast between bright outside and dim interior, dust motes in the light shaft,
+      photorealistic, 9:16
+    negative_prompt: "master face visible, recruiter face visible, modern clothing, bright color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>>
+      same MS framing, the recruiter silhouette receiving small silver coins falling into an outstretched palm,
+      master silhouette's pointing arm extending fully,
+      slave figure unchanged in the lower corner, body very still,
+      strong backlight unchanged,
+      photorealistic, 9:16
+    negative_prompt: "master face visible, recruiter face visible, modern clothing, bright color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: null
+    reuse_from: null
+    light_override: "Strong backlight from gate, no location ref - outdoor mansion gate doorway scene"
+  notes: "場所『屋敷の表門付近』はLOC未定義。location ref は null、テキストで描写。主人/徴兵官は OFF/silhouette のみ（reference_assets に含めない）。"
+
+- cut_number: "1-S2-C2"
+  scene: "Slaves crammed into a cart on a dusty road, gate closing in the background"
+  duration_sec: 3
+  camera_angle: LS
+  phase_id: phase_01_slave
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_01_slave>>>"
+        file: "10_references/characters/shoma__phase_01_slave.png"
+    location: null
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>>
+      LS of an ancient Chinese ox-drawn wooden cart packed with several anonymous figures in worn hemp robes
+      sitting close together, the cart rolling slowly down a dusty earthen road,
+      a closed mansion gate visible in the background, no figures at the gate,
+      one figure among the cart turning his head back toward the gate while the others look forward,
+      faded muted color palette, hazy daylight, dust kicked up by wheels,
+      photorealistic, 9:16
+    negative_prompt: "modern vehicles, bright saturated color, multiple distinct faces visible, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>>
+      same LS continuing slow zoom-out, the cart further down the road,
+      the single backward-turned figure still facing the now smaller gate,
+      gate fully shut, no one standing nearby, road empty behind the cart,
+      faded daylight, dust trail behind wheels,
+      photorealistic, 9:16
+    negative_prompt: "modern vehicles, bright saturated color, multiple distinct faces visible, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: null
+    reuse_from: null
+    light_override: "Outdoor dusty earthen road in mid-day, faded muted color - no location ref defined"
+  notes: "場所『道』はLOC未定義。location ref は null、テキストで描写。匠瞬は cart 内の一人として描く（識別困難でOK、振り返る一人として演出）。"
+
+- cut_number: "1-S2-C3"
+  scene: "INSERT extreme close-up of branded forearm; sun crosses the slave brand"
+  duration_sec: 2
+  camera_angle: INSERT
+  phase_id: phase_01_slave
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_01_slave>>>"
+        file: "10_references/characters/shoma__phase_01_slave.png"
+    location: null
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>>
+      macro INSERT - extreme close-up of a left forearm with an old burn-brand scar in the shape of an ancient Chinese character meaning 'slave',
+      arm resting on the wooden side rail of a moving cart, fine cart vibration visible,
+      raking sunlight crosses the brand at a low angle creating sharp shadow lines on the scar tissue,
+      ultra shallow depth of field, only the brand in sharp focus,
+      photorealistic, 9:16
+    negative_prompt: "face, full body, multiple people, modern tattoos, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_01_slave>>>
+      same macro INSERT, the brand more directly hit by sunlight,
+      raking light fully across the scar revealing texture of the burned tissue,
+      arm vibration continuing,
+      photorealistic, 9:16
+    negative_prompt: "face, full body, multiple people, modern tattoos, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: null
+    reuse_from: "1-S2-C2"
+    light_override: "On-cart raking sunlight, macro insert"
+  notes: "INSERT 焼印のみ。顔・身体は出さない。location ref 不要。Skill 7 では char_ref 1枚 + face_refs（手・腕の identity に効く）で生成可。"
+
+- cut_number: "1-S2-C4"
+  scene: "Wide military camp at night; slave-turned-conscript figure given armor and sword"
+  duration_sec: 3
+  camera_angle: "LS → push-in"
+  phase_id: phase_02_footsoldier
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+    location:
+      tag: "<<<location:loc_02_camp_night>>>"
+      file: "10_references/locations/loc_02_camp_night.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_02_camp_night>>>
+      LS of a military camp at dusk transitioning to night,
+      rough hemp tents and many small campfires scattered across barren plains,
+      groups of conscripts milling around in foreground and middle ground,
+      a single newly-arrived figure in worn leather armor standing slightly apart from the cluster,
+      a rusted iron sword being handed to him by a recruiter figure (off-camera or backlit silhouette),
+      dust haze, warm orange-amber camp light against deep blue dusk sky,
+      photorealistic, 9:16
+    negative_prompt: "modern weapons, recruiter face visible, daytime sun, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_02_camp_night>>>
+      same LS pushing in toward the new conscript figure,
+      figure now centered, armor and rusted sword in his hands, sword held loosely,
+      camp activity blurred in the background, fires brighter as night deepens,
+      slow camera push-in feel, deeper shallow depth of field,
+      photorealistic, 9:16
+    negative_prompt: "modern weapons, recruiter face visible, daytime sun, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_02_camp_night
+    reuse_from: null
+    light_override: "Dusk transitioning to night - slightly lighter than the LOC ref's deep night"
+  notes: "phase 切替 (slave → footsoldier)。徴兵官は OFF（ref_assets に含めない、silhouette のみ）。"
+
+- cut_number: "1-S2-C5"
+  scene: "Conscript figure sitting alone at a campfire, knees drawn up, no firelight in his eyes"
+  duration_sec: 3
+  camera_angle: MS
+  phase_id: phase_02_footsoldier
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+    location:
+      tag: "<<<location:loc_02_camp_night>>>"
+      file: "10_references/locations/loc_02_camp_night.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_02_camp_night>>>
+      MS of a single conscript figure sitting on the ground in front of a campfire,
+      knees drawn tightly to chest, arms wrapped around the knees, body very still,
+      figure centered in the frame, fire in foreground out of focus,
+      other conscripts blurred in the background mid-conversation - no one looking at this figure,
+      warm orange firelight catching the side of the body but not reflected in the eyes (face turned slightly away from fire),
+      photorealistic, 9:16
+    negative_prompt: "smiling expression, dramatic posing, multiple bright lights, daytime, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_02_camp_night>>>
+      same MS, body unchanged, complete stillness,
+      one of the background figures gestures while talking - this figure remains motionless and isolated,
+      warm orange firelight unchanged,
+      photorealistic, 9:16
+    negative_prompt: "smiling expression, dramatic posing, multiple bright lights, daytime, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_02_camp_night
+    reuse_from: "1-S2-C4"
+    light_override: null
+  notes: "孤立感を身体（knees drawn up, motionless）で表現。顔の表情は記述しない。"
+
+- cut_number: "1-S2-C6"
+  scene: "A burly young soldier sits down beside the lone conscript at the fire; size contrast"
+  duration_sec: 3
+  camera_angle: "MS → 2S"
+  phase_id: "phase_02_footsoldier / phase_01_chun_young"
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+      - tag: "<<<character:chun:phase_01_chun_young>>>"
+        file: "10_references/characters/chun__phase_01_chun_young.png"
+    location:
+      tag: "<<<location:loc_02_camp_night>>>"
+      file: "10_references/locations/loc_02_camp_night.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_02_camp_night>>>
+      MS at the campfire, the small lone conscript figure on the left of the frame,
+      a much larger broad-shouldered young soldier figure entering frame from the right and lowering himself to sit on the ground beside him,
+      strong size and shoulder-width contrast between the two,
+      the larger figure's shadow falling onto the smaller one,
+      smaller figure facing forward without reacting,
+      warm orange firelight on both bodies,
+      photorealistic, 9:16
+    negative_prompt: "soldiers in modern armor, multiple identical figures, daytime, bright color, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_02_camp_night>>>
+      tighter 2S framing, the larger soldier now seated, glancing sideways at the smaller figure,
+      smaller figure body unchanged, no reaction,
+      shoulders almost touching, larger figure's shadow draped over smaller one's shoulder,
+      warm orange firelight unchanged,
+      photorealistic, 9:16
+    negative_prompt: "soldiers in modern armor, multiple identical figures, daytime, bright color, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_02_camp_night
+    reuse_from: "1-S2-C4"
+    light_override: null
+  notes: "2人キャラ初登場の構図カット。兵士(OFF)は ref に含めない。chun の表情記述禁止 — 視線方向のみ示唆。体格差で関係性を語る。"
+
+
+# ============ S3: 裏返す (10 cuts, including G1) ============
+
+- cut_number: "1-S3-C1"
+  scene: "CU of the burly soldier's face, illuminated by firelight, looking at his neighbor"
+  duration_sec: 3
+  camera_angle: "CU (chun)"
+  phase_id: phase_01_chun_young
+  reference_assets:
+    characters:
+      - tag: "<<<character:chun:phase_01_chun_young>>>"
+        file: "10_references/characters/chun__phase_01_chun_young.png"
+    location:
+      tag: "<<<location:loc_02_camp_night>>>"
+      file: "10_references/locations/loc_02_camp_night.png"
+  start_frame:
+    prompt: >
+      <<<character:chun:phase_01_chun_young>>> <<<location:loc_02_camp_night>>>
+      CU portrait, head turned toward off-frame left,
+      head completely still, body very still,
+      warm orange firelight from the right side of frame catching the side of the head and shoulder,
+      shallow depth of field, softly blurred camp background, faint silhouettes of other tents and figures,
+      photorealistic, 9:16
+    negative_prompt: "smile, anger, dramatic expression, multiple people in focus, bright daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:chun:phase_01_chun_young>>> <<<location:loc_02_camp_night>>>
+      same CU portrait, the lower part of the face beginning to part as if speaking,
+      head still turned toward off-frame left, body still,
+      warm orange firelight unchanged,
+      photorealistic, 9:16
+    negative_prompt: "smile, anger, dramatic expression, multiple people in focus, bright daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_02_camp_night
+    reuse_from: "1-S2-C4"
+    light_override: null
+  notes: "chun のセリフカット。表情記述禁止 — 視線方向と『口を開く』動作のみ。"
+
+- cut_number: "1-S3-C2"
+  scene: "CU of the lone conscript's face, asked his name for the first time"
+  duration_sec: 4
+  camera_angle: "CU (shoma)"
+  phase_id: phase_02_footsoldier
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+    location:
+      tag: "<<<location:loc_02_camp_night>>>"
+      file: "10_references/locations/loc_02_camp_night.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_02_camp_night>>>
+      CU portrait, head facing slightly downward toward the ground,
+      complete stillness, the body utterly motionless,
+      warm orange firelight from frame-left side catching the side of the head and one shoulder,
+      shallow depth of field, soft camp background,
+      photorealistic, 9:16
+    negative_prompt: "dramatic expression, multiple people in focus, bright daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_02_camp_night>>>
+      same CU portrait, head slowly lifting to face frame-left toward the off-camera speaker,
+      shoulders very faintly tense, body otherwise still,
+      warm orange firelight unchanged,
+      photorealistic, 9:16
+    negative_prompt: "dramatic expression, multiple people in focus, bright daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_02_camp_night
+    reuse_from: "1-S2-C4"
+    light_override: null
+  notes: "顔 identity 重要カット2。困惑は『視線伏せ→ゆっくり顔を上げる』身体動作で表現。表情の言語化禁止。"
+
+- cut_number: "1-S3-C3"
+  scene: "Two-shot from the side: burly soldier waiting patiently beside the lone conscript"
+  duration_sec: 2
+  camera_angle: "2S (side angle)"
+  phase_id: "phase_02_footsoldier / phase_01_chun_young"
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+      - tag: "<<<character:chun:phase_01_chun_young>>>"
+        file: "10_references/characters/chun__phase_01_chun_young.png"
+    location:
+      tag: "<<<location:loc_02_camp_night>>>"
+      file: "10_references/locations/loc_02_camp_night.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_02_camp_night>>>
+      2S from a side angle, both figures seated facing forward in the frame,
+      the larger soldier on screen-right tilting his head slightly toward the smaller figure on screen-left,
+      warm orange firelight glowing in the gap between them, illuminating both bodies in profile,
+      shallow depth of field, soft background of tents and dim figures,
+      photorealistic, 9:16
+    negative_prompt: "facing camera directly, dramatic expression, multiple identical extras in focus, daytime, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_02_camp_night>>>
+      same 2S side angle, the larger figure's head tilted a bit further toward the smaller one,
+      smaller figure unchanged, both still facing forward,
+      firelight in the gap unchanged,
+      photorealistic, 9:16
+    negative_prompt: "facing camera directly, dramatic expression, multiple identical extras in focus, daytime, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_02_camp_night
+    reuse_from: "1-S2-C4"
+    light_override: null
+  notes: "横位置2S。chun の『首を傾げる』は頭の傾きで物理的に描写。表情は書かない。"
+
+- cut_number: "1-S3-C4"
+  scene: "CU of the lone conscript speaking his name for the first time"
+  duration_sec: 5
+  camera_angle: "CU (shoma)"
+  phase_id: phase_02_footsoldier
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+    location:
+      tag: "<<<location:loc_02_camp_night>>>"
+      file: "10_references/locations/loc_02_camp_night.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_02_camp_night>>>
+      CU portrait, head facing slightly toward off-frame left, body very still,
+      mouth not yet open, complete stillness in the frame,
+      warm orange firelight from frame-left strong on the side of the head and one shoulder,
+      ultra shallow depth of field, soft camp background heavily blurred,
+      photorealistic, 9:16
+    negative_prompt: "dramatic expression, multiple people in focus, bright daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_02_camp_night>>>
+      same CU, lips just barely parted as if speaking a single short word,
+      head completely still, body completely still,
+      warm orange firelight unchanged but for the first time the light reaches and catches the iris faintly,
+      ultra shallow depth of field,
+      photorealistic, 9:16
+    negative_prompt: "wide-open eyes, dramatic posing, multiple people in focus, bright daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_02_camp_night
+    reuse_from: "1-S2-C4"
+    light_override: "Firelight reaches the iris for the first time - subtle eye-light shift"
+  notes: "物語の核心カット。『初めて自分の名前を言う瞬間』を、唇の微動と瞳に光が入る変化のみで表現。表情の言語化は厳禁。"
+
+- cut_number: "1-S3-C5"
+  scene: "CU of burly soldier reacting; cut to INSERT of the conscript's eye reflecting firelight"
+  duration_sec: 4
+  camera_angle: "CU → INSERT"
+  phase_id: phase_01_chun_young
+  reference_assets:
+    characters:
+      - tag: "<<<character:chun:phase_01_chun_young>>>"
+        file: "10_references/characters/chun__phase_01_chun_young.png"
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+    location:
+      tag: "<<<location:loc_02_camp_night>>>"
+      file: "10_references/locations/loc_02_camp_night.png"
+  start_frame:
+    prompt: >
+      <<<character:chun:phase_01_chun_young>>> <<<location:loc_02_camp_night>>>
+      CU portrait of the larger soldier, body softening from tension, shoulders dropping slightly,
+      a small nod of the head beginning,
+      warm orange firelight on the face,
+      shallow depth of field,
+      photorealistic, 9:16
+    negative_prompt: "wide grin, exaggerated expression, multiple people in focus, bright daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_02_camp_night>>>
+      INSERT macro - extreme close-up of a single eye with warm orange firelight clearly reflected in the iris for the first time,
+      lashes still, eyelid completely still,
+      ultra shallow depth of field,
+      photorealistic, 9:16
+    negative_prompt: "tears, dramatic blinking, multiple eyes, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_02_camp_night
+    reuse_from: "1-S2-C4"
+    light_override: null
+  notes: "main_frame は匠瞬の目INSERT。シンボル：『瞳に光が入る』という核心モチーフ。"
+
+- cut_number: "1-S3-C6"
+  scene: "INSERT of the conscript's branded hand slowly closing into a fist"
+  duration_sec: 2
+  camera_angle: INSERT
+  phase_id: phase_02_footsoldier
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+    location:
+      tag: "<<<location:loc_02_camp_night>>>"
+      file: "10_references/locations/loc_02_camp_night.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_02_camp_night>>>
+      INSERT extreme close-up of an open left hand resting on the knee,
+      the burn-brand scar from earlier visible on the forearm just above the wrist,
+      warm orange firelight catching the texture of the skin and the brand,
+      ultra shallow depth of field, only the hand and brand in sharp focus,
+      photorealistic, 9:16
+    negative_prompt: "face, full body, modern accessories, multiple people, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_02_camp_night>>>
+      same INSERT framing, fingers slowly closing into a fist,
+      knuckles tightening, the brand mark on the forearm now under slight skin tension,
+      warm orange firelight unchanged,
+      photorealistic, 9:16
+    negative_prompt: "face, full body, modern accessories, multiple people, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_02_camp_night
+    reuse_from: "1-S2-C4"
+    light_override: null
+  notes: "C1 (奴隷の磨く手) と対のモチーフ：閉じる拳。手の動きだけで『初めて自分の意志』を語る。"
+
+- cut_number: "1-S3-C7"
+  scene: "LS of the camp coming alive at pre-dawn; both figures still seated, looking toward the horizon"
+  duration_sec: 3
+  camera_angle: LS
+  phase_id: "phase_02_footsoldier / phase_01_chun_young"
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+      - tag: "<<<character:chun:phase_01_chun_young>>>"
+        file: "10_references/characters/chun__phase_01_chun_young.png"
+    location:
+      tag: "<<<location:loc_02_camp_night>>>"
+      file: "10_references/locations/loc_02_camp_night.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_02_camp_night>>>
+      LS of the camp at pre-dawn, hundreds of soldier silhouettes beginning to rise and move among many tents,
+      two seated silhouettes in the center foreground - a smaller and a larger figure side by side, motionless,
+      a thin glow of pre-dawn light along the eastern horizon,
+      campfires dying down, banners visible in the dim light,
+      photorealistic, 9:16, epic wide shot
+    negative_prompt: "modern military, daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_02_camp_night>>>
+      same LS, the camp activity intensifying - more silhouettes standing, gathering weapons,
+      the two seated figures still motionless, still facing the horizon,
+      pre-dawn glow slightly stronger,
+      photorealistic, 9:16, epic wide shot
+    negative_prompt: "modern military, daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_02_camp_night
+    reuse_from: "1-S2-C4"
+    light_override: "Pre-dawn - slightly brighter eastern horizon than ref's deep night"
+  notes: "見せ場ショット指示『大軍俯瞰+兼用』とリンク。将校(OFF)は ref に含めない。"
+
+# ---- グループカット G1: Multi-shot 構成 (cuts 1-S3-C8, 1-S3-C9) ----
+
+- cut_number: "1-S3-C8"
+  scene: "Group G1 Shot A - CU profile of the burly soldier asking 'are you scared?'"
+  duration_sec: 3
+  camera_angle: "CU profile"
+  phase_id: phase_01_chun_young
+  group_id: G1
+  shot_label: A
+  reference_assets:
+    characters:
+      - tag: "<<<character:chun:phase_01_chun_young>>>"
+        file: "10_references/characters/chun__phase_01_chun_young.png"
+    location:
+      tag: "<<<location:loc_02_camp_night>>>"
+      file: "10_references/locations/loc_02_camp_night.png"
+  start_frame:
+    prompt: >
+      <<<character:chun:phase_01_chun_young>>> <<<location:loc_02_camp_night>>>
+      CU strict side profile of the larger soldier, head facing forward, not turned,
+      body completely still, sitting upright,
+      cool pre-dawn rim light from screen-left edging the profile silhouette,
+      shallow depth of field, soft pre-dawn camp background,
+      photorealistic, 9:16
+    negative_prompt: "facing camera, dramatic expression, multiple people in focus, daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:chun:phase_01_chun_young>>> <<<location:loc_02_camp_night>>>
+      same CU strict profile, lips just parted as if speaking a single short phrase,
+      head and body unchanged, still facing forward,
+      cool pre-dawn rim light unchanged,
+      photorealistic, 9:16
+    negative_prompt: "facing camera, dramatic expression, multiple people in focus, daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_02_camp_night
+    reuse_from: "1-S2-C4"
+    light_override: "Pre-dawn cool rim light from screen-left"
+  notes: "Group G1 Shot A. Skill 8 (cut-video-renderer) で C9 と Multi-shot 連結。"
+
+- cut_number: "1-S3-C9"
+  scene: "Group G1 Shot B - CU profile of the lone conscript answering 'scared'"
+  duration_sec: 3
+  camera_angle: "CU profile"
+  phase_id: phase_02_footsoldier
+  group_id: G1
+  shot_label: B
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+    location:
+      tag: "<<<location:loc_02_camp_night>>>"
+      file: "10_references/locations/loc_02_camp_night.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_02_camp_night>>>
+      CU strict side profile, mirror-symmetric of the previous shot - head facing forward, body still,
+      cool pre-dawn rim light from screen-right (opposite of the previous shot) edging the profile silhouette,
+      light beginning to catch the cheekbone,
+      shallow depth of field, soft pre-dawn camp background,
+      photorealistic, 9:16
+    negative_prompt: "facing camera, dramatic expression, multiple people in focus, daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_02_camp_night>>>
+      same CU strict profile, lips just parting in a small nod of the head,
+      head movement minimal, body still,
+      cool pre-dawn rim light unchanged but slightly stronger on the cheekbone,
+      photorealistic, 9:16
+    negative_prompt: "facing camera, dramatic expression, multiple people in focus, daylight, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_02_camp_night
+    reuse_from: "1-S2-C4"
+    light_override: "Pre-dawn cool rim light from screen-right (mirror of C8)"
+  notes: "Group G1 Shot B。C8 と左右対称構図。匠瞬の顔 identity 検証点 (CU profile)。表情は『nod + lips parting』のみ。"
+
+- cut_number: "1-S3-C10"
+  scene: "Low-angle 2S; both figures stand up together as dawn breaks"
+  duration_sec: 3
+  camera_angle: "2S low angle"
+  phase_id: "phase_02_footsoldier / phase_01_chun_young"
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+      - tag: "<<<character:chun:phase_01_chun_young>>>"
+        file: "10_references/characters/chun__phase_01_chun_young.png"
+    location:
+      tag: "<<<location:loc_02_camp_night>>>"
+      file: "10_references/locations/loc_02_camp_night.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_02_camp_night>>>
+      low-angle 2S looking up at the two figures still seated side by side,
+      sky visible behind them, dawn light beginning to break across the horizon,
+      the larger figure's body tensing slightly to rise, the smaller one beginning to move in sync,
+      heroic upward composition, slightly heroic lens distortion,
+      photorealistic, 9:16
+    negative_prompt: "modern uniforms, daytime sun overhead, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_02_camp_night>>>
+      same low-angle 2S, both figures now standing upright together, side by side,
+      the camera following upward as they rise,
+      dawn light breaking with golden warmth on the horizon behind them,
+      heroic upward composition,
+      photorealistic, 9:16
+    negative_prompt: "modern uniforms, daytime sun overhead, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_02_camp_night
+    reuse_from: "1-S2-C4"
+    light_override: "Dawn breaking - warm golden horizon light"
+  notes: "犬→人間への反転確定の煽り。S3 終わりのキーカット。"
+
+
+# ============ S4: 切る (9 cuts, including G2) ============
+
+- cut_number: "1-S4-C1"
+  scene: "LS overhead → crash zoom into a violent battlefield"
+  duration_sec: 2
+  camera_angle: "LS overhead → crash zoom"
+  phase_id: phase_02_footsoldier
+  reference_assets:
+    characters: []
+    location:
+      tag: "<<<location:loc_03_battlefield_plains>>>"
+      file: "10_references/locations/loc_03_battlefield_plains.png"
+  start_frame:
+    prompt: >
+      <<<location:loc_03_battlefield_plains>>>
+      LS overhead view of two ancient Chinese armies clashing in violent collision on barren plains,
+      hundreds of soldiers running, swords and spears, crumbling formations, dust clouds rising,
+      banners scattered across the dust, no individual face readable - all anonymous chaos,
+      overcast sky with dim grey light, photorealistic, 9:16, epic wide shot
+    negative_prompt: "modern weapons, identifiable faces, daylight sun, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<location:loc_03_battlefield_plains>>>
+      same battlefield view but with crash-zoomed perspective into the heart of the clash,
+      a tighter angle on the impact zone, dust thicker, motion intense,
+      anonymous soldiers locked in close combat at the zoom destination,
+      overcast grey sky, photorealistic, 9:16
+    negative_prompt: "modern weapons, identifiable faces, daylight sun, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_03_battlefield_plains
+    reuse_from: null
+    light_override: null
+  notes: "場面 wide establish。匠瞬・春は specific には映らない（戦場の兵士多数）。reference_assets.characters は空。"
+
+- cut_number: "1-S4-C2"
+  scene: "MS - the lone soldier frozen in fear; the burly soldier slaps his back"
+  duration_sec: 3
+  camera_angle: "MS, low → tilt up"
+  phase_id: "phase_02_footsoldier / phase_01_chun_young"
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+      - tag: "<<<character:chun:phase_01_chun_young>>>"
+        file: "10_references/characters/chun__phase_01_chun_young.png"
+    location:
+      tag: "<<<location:loc_03_battlefield_plains>>>"
+      file: "10_references/locations/loc_03_battlefield_plains.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_03_battlefield_plains>>>
+      MS shot starting low at the feet of the smaller soldier figure - feet planted wide and frozen, knees locked,
+      camera beginning to tilt up the body, sword hanging loosely at his side,
+      battle chaos blurring around in the dust, anonymous limbs and weapons in motion,
+      overcast grey light, dust haze,
+      photorealistic, 9:16
+    negative_prompt: "modern weapons, daylight sun, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_03_battlefield_plains>>>
+      MS continuing tilt up, a large hand from the larger soldier slamming flat onto the smaller soldier's back,
+      impact creating a dust burst on the back armor,
+      both figures together in frame from waist up, smaller figure jolted forward,
+      battle chaos blurred around them,
+      photorealistic, 9:16
+    negative_prompt: "modern weapons, daylight sun, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_03_battlefield_plains
+    reuse_from: "1-S4-C1"
+    light_override: "Dust haze, overcast grey - reduce contrast"
+  notes: "恐怖の硬直は『脚が固まる』『拳が握れない』身体描写で。ハイライトは背中を叩く一瞬の dust burst。"
+
+- cut_number: "1-S4-C3"
+  scene: "MS tracking - both running through chaos; the lone soldier swings sword and kills for the first time"
+  duration_sec: 3
+  camera_angle: "MS tracking, dolly around"
+  phase_id: "phase_02_footsoldier / phase_01_chun_young"
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+      - tag: "<<<character:chun:phase_01_chun_young>>>"
+        file: "10_references/characters/chun__phase_01_chun_young.png"
+    location:
+      tag: "<<<location:loc_03_battlefield_plains>>>"
+      file: "10_references/locations/loc_03_battlefield_plains.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_03_battlefield_plains>>>
+      MS tracking shot - both soldier figures running through chaos, the larger figure's broad back ahead,
+      smaller figure half a step behind, sword raised mid-motion above his head,
+      dust kicking up at the feet, anonymous combatants blurring past,
+      overcast grey light, motion blur on extras,
+      photorealistic, 9:16
+    negative_prompt: "modern weapons, daylight sun, identifiable extras, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_03_battlefield_plains>>>
+      same tracking shot mid-arc dolly, the smaller figure's sword now mid-strike connecting with an off-frame opposing combatant,
+      camera arcing around the strike,
+      sword arc visible, dust burst on impact,
+      grey overcast light unchanged,
+      photorealistic, 9:16
+    negative_prompt: "explicit graphic gore, identifiable extras, modern weapons, daylight sun, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_03_battlefield_plains
+    reuse_from: "1-S4-C1"
+    light_override: null
+  notes: "初の殺人カット。被害者の顔は frame 外。剣の動きと dust 衝撃で殺意の重みを表現。"
+
+- cut_number: "1-S4-C4"
+  scene: "CU - blood spatter hits the lone soldier's face; he drops to knees and vomits"
+  duration_sec: 2
+  camera_angle: CU
+  phase_id: phase_02_footsoldier
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+    location:
+      tag: "<<<location:loc_03_battlefield_plains>>>"
+      file: "10_references/locations/loc_03_battlefield_plains.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_03_battlefield_plains>>>
+      CU portrait, head turned slightly upward, droplets of dark red blood splattered across the side of the head and shoulder,
+      body very still at the moment of impact, head locked in place,
+      battlefield blurred behind, overcast grey light,
+      shallow depth of field,
+      photorealistic, 9:16
+    negative_prompt: "graphic gore, smile, dramatic expression, multiple people in focus, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_03_battlefield_plains>>>
+      tighter CU - figure now dropped to one knee, head bowed forward toward the ground,
+      shoulders convulsing once, body language of vomiting suppressed below frame,
+      blood splatter on side of head still visible, hair damp with sweat,
+      battlefield blurred behind, overcast grey light,
+      photorealistic, 9:16
+    negative_prompt: "graphic vomit visible, dramatic facial expression, multiple people in focus, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_03_battlefield_plains
+    reuse_from: "1-S4-C1"
+    light_override: null
+  notes: "顔 identity 重要カット3。吐き気を『肩のけいれん + 頭を下げる』身体動作で表現。表情の言語化禁止。血飛沫は spatter のみ（過度なゴア禁止）。"
+
+- cut_number: "1-S4-C5"
+  scene: "MS 2S - burly soldier yanking the lone one back to his feet; both stained with blood"
+  duration_sec: 3
+  camera_angle: "MS (2S)"
+  phase_id: "phase_02_footsoldier / phase_01_chun_young"
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+      - tag: "<<<character:chun:phase_01_chun_young>>>"
+        file: "10_references/characters/chun__phase_01_chun_young.png"
+    location:
+      tag: "<<<location:loc_03_battlefield_plains>>>"
+      file: "10_references/locations/loc_03_battlefield_plains.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_03_battlefield_plains>>>
+      MS 2S - the larger soldier's hand gripping the smaller soldier's shoulder, beginning to lift him from a crouch,
+      both figures stained with blood and dust on armor and skin,
+      sword in the smaller soldier's hand still gripped tightly,
+      battlefield clearing behind, distant clash sounds receding visually (less motion blur),
+      overcast grey light, photorealistic, 9:16
+    negative_prompt: "modern weapons, daylight sun, dramatic expression, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_03_battlefield_plains>>>
+      tight MS 2S - smaller figure now upright on his feet, supported momentarily by the larger figure's grip on his shoulder,
+      both faces grimy with sweat, dust, and blood, mouth of larger figure mid-shout,
+      sword still in smaller figure's hand,
+      battlefield receding behind, overcast grey light,
+      photorealistic, 9:16
+    negative_prompt: "modern weapons, daylight sun, exaggerated expression, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_03_battlefield_plains
+    reuse_from: "1-S4-C1"
+    light_override: null
+  notes: "chun の叫びは『口を開く』動作のみ記述。匠瞬は『剣を握り続ける』身体動作で意志を語る。"
+
+- cut_number: "1-S4-C6"
+  scene: "LS crane-up over the battlefield's aftermath; both seated among the dead"
+  duration_sec: 3
+  camera_angle: "LS crane up"
+  phase_id: "phase_02_footsoldier / phase_01_chun_young"
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+      - tag: "<<<character:chun:phase_01_chun_young>>>"
+        file: "10_references/characters/chun__phase_01_chun_young.png"
+    location:
+      tag: "<<<location:loc_03_battlefield_plains>>>"
+      file: "10_references/locations/loc_03_battlefield_plains.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_03_battlefield_plains>>>
+      LS at low ground level - field strewn with anonymous bodies and broken banners,
+      two seated figures small in the lower-center of the frame, facing away from camera, motionless side by side,
+      overcast sky beginning to break with a faint shaft of light,
+      photorealistic, 9:16, epic wide shot
+    negative_prompt: "graphic gore details, identifiable faces of corpses, daylight sun, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_03_battlefield_plains>>>
+      LS crane-up rising perspective - the field of bodies expanding,
+      the two seated figures now smaller in the lower portion of the frame,
+      sky opening, single beam of warm light beginning to fall on the field,
+      photorealistic, 9:16, epic wide shot
+    negative_prompt: "graphic gore details, identifiable faces of corpses, daylight sun, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_03_battlefield_plains
+    reuse_from: "1-S4-C1"
+    light_override: "Light shaft beginning to break through overcast"
+  notes: "見せ場ショット指示『将軍の威容（対比）』とリンク。死体の顔は不可視。"
+
+# ---- グループカット G2: Multi-shot 構成 (cuts 1-S4-C7, 1-S4-C8) ----
+
+- cut_number: "1-S4-C7"
+  scene: "Group G2 Shot A - ECU of bloodied hand gripping a sword hilt"
+  duration_sec: 5
+  camera_angle: ECU
+  phase_id: phase_02_footsoldier
+  group_id: G2
+  shot_label: A
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+    location:
+      tag: "<<<location:loc_03_battlefield_plains>>>"
+      file: "10_references/locations/loc_03_battlefield_plains.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_03_battlefield_plains>>>
+      extreme close-up of a single hand gripping the leather-wrapped hilt of a rusted iron sword,
+      hand stained dark with dried blood and dust, knuckles white with grip tension,
+      hand trembling visibly, the burn-brand scar on the forearm partially in frame,
+      shallow depth of field, only the hand and hilt in sharp focus,
+      first warm light of day beginning to fall on the hand,
+      photorealistic, 9:16
+    negative_prompt: "face, full body, multiple people, daylight bright sun, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_03_battlefield_plains>>>
+      same ECU, fingers tightening their grip on the hilt - micro re-grip motion,
+      tremor still visible but the hold does not loosen,
+      warm light slightly stronger on the hand,
+      photorealistic, 9:16
+    negative_prompt: "face, full body, multiple people, daylight bright sun, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_03_battlefield_plains
+    reuse_from: "1-S4-C1"
+    light_override: "First warm break of light onto the hand"
+  notes: "Group G2 Shot A。C1 の磨く手と対のモチーフ：握り直す手。S1-C1 と同アングル ECU の意図的呼応。"
+
+- cut_number: "1-S4-C8"
+  scene: "Group G2 Shot B - MS to LS crane-up; lone soldier's face looking up; light breaks through"
+  duration_sec: 5
+  camera_angle: "MS → LS crane up"
+  phase_id: phase_02_footsoldier
+  group_id: G2
+  shot_label: B
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+    location:
+      tag: "<<<location:loc_03_battlefield_plains>>>"
+      file: "10_references/locations/loc_03_battlefield_plains.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_03_battlefield_plains>>>
+      MS portrait, head tilting slowly upward, body covered in blood and dust,
+      face streaked with grime but eyes catching the first warm shaft of golden light,
+      sword still gripped at his side,
+      shallow depth of field, battlefield haze behind,
+      photorealistic, 9:16
+    negative_prompt: "tears, smile, dramatic expression, multiple people in focus, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<location:loc_03_battlefield_plains>>>
+      LS crane-up - camera pulled high above, the figure now small in the lower portion of frame,
+      pillar of warm golden light breaking through the overcast clouds onto the battlefield,
+      the figure looking upward into the light, vast battlefield and aftermath spreading around,
+      photorealistic, 9:16, epic wide
+    negative_prompt: "modern environment, daylight sun direct, dramatic religious symbolism, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_03_battlefield_plains
+    reuse_from: "1-S4-C1"
+    light_override: "Pillar of golden light breaking through overcast clouds onto battlefield"
+  notes: "Group G2 Shot B。見せ場ショット指示『兼用』とリンク - 光の柱の壮大なLS。匠瞬の顔 identity 重要カット4 (MS portion)。"
+
+- cut_number: "1-S4-C9"
+  scene: "2S backs of both figures; INSERT of two trembling hands side by side"
+  duration_sec: 4
+  camera_angle: "2S → INSERT"
+  phase_id: "phase_02_footsoldier / phase_01_chun_young"
+  reference_assets:
+    characters:
+      - tag: "<<<character:shoma:phase_02_footsoldier>>>"
+        file: "10_references/characters/shoma__phase_02_footsoldier.png"
+      - tag: "<<<character:chun:phase_01_chun_young>>>"
+        file: "10_references/characters/chun__phase_01_chun_young.png"
+    location:
+      tag: "<<<location:loc_03_battlefield_plains>>>"
+      file: "10_references/locations/loc_03_battlefield_plains.png"
+  start_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_03_battlefield_plains>>>
+      2S from behind - both figures seated side by side facing away from camera,
+      golden afternoon light falling across their backs and shoulders,
+      the larger figure raising a hand and placing it on the smaller figure's shoulder,
+      battlefield aftermath sprawling in the distance, photorealistic, 9:16
+    negative_prompt: "front view of faces, modern environment, dramatic posing, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  main_frame:
+    prompt: >
+      <<<character:shoma:phase_02_footsoldier>>> <<<character:chun:phase_01_chun_young>>> <<<location:loc_03_battlefield_plains>>>
+      INSERT - macro extreme close-up of two hands resting side by side on a knee,
+      both hands stained with dried blood and dust, both visibly trembling in unison,
+      the burn-brand scar visible on one forearm, larger weather-beaten hand beside the smaller one,
+      golden warm light catching both hands,
+      ultra shallow depth of field, photorealistic, 9:16
+    negative_prompt: "face, full body, multiple extra hands, daylight bright sun, color saturation, anime, cartoon, illustration, text, watermark"
+    style: photorealistic
+    aspect_ratio: "9:16"
+  environment:
+    source: loc_03_battlefield_plains
+    reuse_from: "1-S4-C1"
+    light_override: "Late golden afternoon warmth"
+  notes: "最終カット。絆の起点を『二つの震える手が並ぶ』身体描写のみで完結。暗転で第1話終わり。"
+
+# ========================================
+# サマリー
+# ========================================
+summary:
+  total_cuts: 29
+  images_to_generate:
+    start_frames: 29
+    main_frames: 29
+    environments: 3
+    total: 58
+  characters_used:
+    - name: shoma
+      ref_phase_01: 10_references/characters/shoma__phase_01_slave.png
+      ref_phase_02: 10_references/characters/shoma__phase_02_footsoldier.png
+      appears_in:
+        - "1-S1-C1"
+        - "1-S1-C2"
+        - "1-S1-C3"
+        - "1-S1-C4"
+        - "1-S2-C1"
+        - "1-S2-C2"
+        - "1-S2-C3"
+        - "1-S2-C4"
+        - "1-S2-C5"
+        - "1-S2-C6"
+        - "1-S3-C2"
+        - "1-S3-C3"
+        - "1-S3-C4"
+        - "1-S3-C5"
+        - "1-S3-C6"
+        - "1-S3-C7"
+        - "1-S3-C9"
+        - "1-S3-C10"
+        - "1-S4-C2"
+        - "1-S4-C3"
+        - "1-S4-C4"
+        - "1-S4-C5"
+        - "1-S4-C6"
+        - "1-S4-C7"
+        - "1-S4-C8"
+        - "1-S4-C9"
+    - name: chun
+      ref: 10_references/characters/chun__phase_01_chun_young.png
+      appears_in:
+        - "1-S2-C6"
+        - "1-S3-C1"
+        - "1-S3-C3"
+        - "1-S3-C5"
+        - "1-S3-C7"
+        - "1-S3-C8"
+        - "1-S3-C10"
+        - "1-S4-C2"
+        - "1-S4-C3"
+        - "1-S4-C5"
+        - "1-S4-C6"
+        - "1-S4-C9"
+  locations_used:
+    - id: loc_01_slave_quarters
+      name: "貴族の屋敷（奴隷部屋）"
+      used_in:
+        - "1-S1-C1"
+        - "1-S1-C2"
+        - "1-S1-C3"
+        - "1-S1-C4"
+    - id: loc_02_camp_night
+      name: "軍営・初陣前夜の焚き火"
+      used_in:
+        - "1-S2-C4"
+        - "1-S2-C5"
+        - "1-S2-C6"
+        - "1-S3-C1"
+        - "1-S3-C2"
+        - "1-S3-C3"
+        - "1-S3-C4"
+        - "1-S3-C5"
+        - "1-S3-C6"
+        - "1-S3-C7"
+        - "1-S3-C8"
+        - "1-S3-C9"
+        - "1-S3-C10"
+    - id: loc_03_battlefield_plains
+      name: "平原の戦場"
+      used_in:
+        - "1-S4-C1"
+        - "1-S4-C2"
+        - "1-S4-C3"
+        - "1-S4-C4"
+        - "1-S4-C5"
+        - "1-S4-C6"
+        - "1-S4-C7"
+        - "1-S4-C8"
+        - "1-S4-C9"
+    - id: null
+      name: "未定義（道・荷車・屋敷の表門）"
+      note: "world.md に未定義のため location ref なし。テキスト記述のみ"
+      used_in:
+        - "1-S2-C1"
+        - "1-S2-C2"
+        - "1-S2-C3"
+  groups:
+    - group_id: G1
+      shots: ["1-S3-C8", "1-S3-C9"]
+      total_duration_sec: 6
+      note: "Multi-shot 生成 (Skill 8 cut-video-renderer)。連続セリフ：『怖いか』→『……怖い』。Shot A は chun, Shot B は shoma で左右対称構図"
+    - group_id: G2
+      shots: ["1-S4-C7", "1-S4-C8"]
+      total_duration_sec: 10
+      note: "Multi-shot 生成。連続ナレーション。Shot A は手のECU、Shot B は MS→LS クレーンアップ"
+  off_speakers_excluded:
+    - cut: "1-S2-C1"
+      speaker: 主人 (Master)
+      reason: "OFF=画面外。reference_assets に含めず、silhouette として描写"
+    - cut: "1-S2-C4"
+      speaker: 徴兵官 (Recruiter)
+      reason: "OFF=画面外。silhouette のみ"
+    - cut: "1-S2-C6"
+      speaker: 兵士 (Soldier)
+      reason: "OFF=画面外"
+    - cut: "1-S3-C7"
+      speaker: 将校 (Officer)
+      reason: "OFF=画面外"
+  notes:
+    - "shoma 出演 26カット中、CU/ECU 顔 dominant: 1-S1-C4, 1-S3-C2, 1-S3-C4, 1-S3-C9 (G1B), 1-S4-C4, 1-S4-C8 (MS portion) - 6カット"
+    - "chun 出演 12カット中、CU/ECU 顔 dominant: 1-S3-C1, 1-S3-C5, 1-S3-C8 (G1A) - 3カット"
+    - "Identity Stack による顔保持の重要度が最も高いのは上記 9カット"
+    - "S2-C1, S2-C2, S2-C3 の location ref は null。orchestrator は char_ref + face_refs のみで Identity Stack を構築する"

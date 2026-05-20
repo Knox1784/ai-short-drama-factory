@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shoma-imprint/manifest.schema.json",
+  "title": "AIショートドラマ量産工場 - 作品 manifest",
+  "type": "object",
+  "required": ["production_id", "title", "format", "language_target", "stages", "characters", "locations", "cuts", "groups", "total_cost_usd"],
+  "additionalProperties": false,
+  "properties": {
+    "production_id":      { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$" },
+    "title":              { "type": "string", "minLength": 1 },
+    "format":             { "type": "string", "enum": ["vertical-short", "horizontal-30min", "movie"] },
+    "language_target":    { "type": "string", "enum": ["JA", "EN", "JA+EN"] },
+    "subtitle_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "burn":    { "type": "array", "items": { "type": "string", "enum": ["ja", "en"] } },
+        "sidecar": { "type": "array", "items": { "type": "string", "enum": ["ja", "en"] } }
+      }
+    },
+    "created_at":         { "type": "string", "format": "date-time" },
+
+    "stages": {
+      "type": "object",
+      "required": ["references", "cut_images", "cut_videos", "audio", "edit", "upload"],
+      "additionalProperties": false,
+      "properties": {
+        "references":  { "$ref": "#/$defs/stageStatus" },
+        "cut_images":  { "$ref": "#/$defs/stageStatus" },
+        "cut_videos":  { "$ref": "#/$defs/stageStatus" },
+        "audio":       { "$ref": "#/$defs/stageStatus" },
+        "edit":        { "$ref": "#/$defs/stageStatus" },
+        "upload":      { "$ref": "#/$defs/stageStatus" }
+      }
+    },
+
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "phases"],
+        "additionalProperties": false,
+        "properties": {
+          "name":         { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "display_name": { "type": "string" },
+          "voice_id":     { "type": ["string", "null"] },
+          "phases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["phase_id"],
+              "additionalProperties": false,
+              "properties": {
+                "phase_id":     { "type": "string", "pattern": "^phase_[0-9]{2}_[a-z0-9_]+$" },
+                "ref_image":    { "type": ["string", "null"] },
+                "engine":       { "type": ["string", "null"], "enum": [null, "nanobanana", "gpt-image-2"] },
+                "generated_at": { "type": ["string", "null"], "format": "date-time" }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["loc_id"],
+        "additionalProperties": false,
+        "properties": {
+          "loc_id":       { "type": "string", "pattern": "^loc_[0-9]{2}_[a-z0-9_]+$" },
+          "ref_image":    { "type": ["string", "null"] },
+          "engine":       { "type": ["string", "null"], "enum": [null, "nanobanana", "gpt-image-2"] },
+          "generated_at": { "type": ["string", "null"], "format": "date-time" }
+        }
+      }
+    },
+
+    "cuts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["cut_id", "duration_sec"],
+        "additionalProperties": false,
+        "properties": {
+          "cut_id":       { "type": "string" },
+          "scene":        { "type": ["string", "null"] },
+          "duration_sec": { "type": "number", "minimum": 0 },
+          "phase_id":     { "type": ["string", "null"] },
+          "location_id":  { "type": ["string", "null"] },
+          "group_id":     { "type": ["string", "null"] },
+          "shot_label":   { "type": ["string", "null"], "enum": [null, "A", "B", "C", "D", "E"] },
+          "on_screen_speakers": { "type": "array", "items": { "type": "string" } },
+          "dialogue": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "properties": {
+              "speaker":    { "type": "string" },
+              "ja":         { "type": "string" },
+              "en":         { "type": "string" },
+              "visibility": { "type": "string", "enum": ["ON", "OFF", "V.O.", "FILTER", "心"] }
+            }
+          },
+          "sfx_slots":    { "type": "array", "items": { "type": "string" } },
+          "images": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "start_frame": { "type": ["string", "null"] },
+              "main_frame":  { "type": ["string", "null"] }
+            }
+          },
+          "video":        { "type": ["string", "null"] },
+          "audio": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "dialogue": { "type": ["string", "null"] },
+              "sfx":      { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "history": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/historyEntry" }
+          }
+        }
+      }
+    },
+
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["group_id", "shots"],
+        "additionalProperties": false,
+        "properties": {
+          "group_id":  { "type": "string", "pattern": "^G[0-9]+$" },
+          "shots":     { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "raw_video": { "type": ["string", "null"] },
+          "raw_video_hash": { "type": ["string", "null"] },
+          "split_videos": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "engine":    { "type": ["string", "null"], "enum": [null, "kling-omni", "seedance"] }
+        }
+      }
+    },
+
+    "total_cost_usd": { "type": "number", "minimum": 0 }
+  },
+
+  "$defs": {
+    "stageStatus": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status":       { "type": "string", "enum": ["pending", "in_progress", "complete", "failed"] },
+        "engine":       { "type": ["string", "null"] },
+        "mode":         { "type": ["string", "null"], "enum": [null, "human_review", "autonomous"] },
+        "started_at":   { "type": ["string", "null"], "format": "date-time" },
+        "completed_at": { "type": ["string", "null"], "format": "date-time" },
+        "error":        { "type": ["string", "null"] }
+      }
+    },
+    "historyEntry": {
+      "type": "object",
+      "required": ["stage", "ts", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "stage":    { "type": "string" },
+        "engine":   { "type": ["string", "null"] },
+        "ts":       { "type": "string", "format": "date-time" },
+        "status":   { "type": "string", "enum": ["ok", "failed", "moderation_blocked", "skipped"] },
+        "cost_usd": { "type": ["number", "null"], "minimum": 0 },
+        "error":    { "type": ["string", "null"] }
+      }
+    }
+  }
+}

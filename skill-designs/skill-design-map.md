@@ -1,9 +1,10 @@
 # AIショートドラマ量産工場 — Skill設計マップ
 
 > **オーナー:** しょうま
-> **作成日:** 2026-04-08
-> **ステータス:** v1.0 — 設計完了、SKILL.md実装前
-> **スコープ:** Skill 1〜5（Skill 6-8は将来フェーズ）
+> **作成日:** 2026-04-08（v1.0）
+> **更新日:** 2026-04-30（v2.3：Skill 7 完了 + Visual Signature SSoT 確立 + Skill 8 scaffold 完了）
+> **ステータス:** v2.3 — Skill 1〜7 実装済み、Skill 8 scaffold 完了（API キー受領 → smoke test 待ち）、Skill 9 設計完了 / 実装待ち、Skill 10 設計予定
+> **スコープ:** Skill 1〜10（生成 + 実行レンダリング + 編集の全11skill）
 
 ---
 
@@ -21,26 +22,60 @@
 
 ## 1. Skill一覧と依存関係
 
-### 1.1 現行スコープ（Skill 1〜5）
+### 1.1 設計Skill群（プロンプト/構造を生成、ルールMD only）
 
-| # | Skill名 | 機能 | ステータス |
-|---|---------|------|-----------|
-| 1 | `story-idea-generator` | 企画ネタ生成 | 設計完了 |
-| 2 | `abstract-script-writer` | 抽象脚本生成 | 設計完了 |
-| 2.5 | `world-designer` | キャラクター＋空間設計 | 設計完了 |
-| 3 | `full-script-writer` | 完全脚本生成 | 設計完了 |
-| 4 | `image-prompt-generator` | 画像プロンプト生成 | 設計完了 |
-| 5 | `video-prompt-generator` | 映像プロンプト生成 | 設計完了 |
+| # | Skill名 | 機能 | ステータス | ペアの実行Skill |
+|---|---------|------|-----------|----------------|
+| 1 | `story-idea-generator` | 企画ネタ生成 | 実装済み | — |
+| 2 | `abstract-script-writer` | 抽象脚本生成 | 実装済み | — |
+| 2.5 | `world-designer` | キャラクター＋空間設計（プロンプト出力まで） | 実装済み | → Skill 6 |
+| 3 | `full-script-writer` | 完全脚本生成（カット表・セリフ） | 実装済み | → Skill 9（音声派生） |
+| 4 | `image-prompt-generator` | カット画像プロンプト YAML 生成 | 実装済み | → Skill 7 |
+| 5 | `video-prompt-generator` | カット映像プロンプト Markdown 生成 | 実装済み | → Skill 8 |
 
-### 1.2 将来フェーズ（Skill 6〜8）
+### 1.2 実行Skill群（API実行・アセット生成、Pythonスクリプト中核）
 
-| # | Skill名 | 機能 | 備考 |
-|---|---------|------|------|
-| 6 | `quality-checker` | 品質監査 | パイプライン複数箇所に挿入 |
-| 7 | `edit-instruction-generator` | 編集指示書生成 | エディター向けYAML出力 |
-| 8 | 未定 | 音声/BGM指示生成 | 必要に応じて追加 |
+| # | Skill名 | 機能 | ステータス | エンジン |
+|---|---------|------|-----------|---------|
+| 6 | `world-asset-renderer` | キャラ三面図・ロケ参照PNG生成 | **完了 (2026-04-29)** ✅ | Nanobanana Pro / gpt-image-2 |
+| 7 | `cut-image-renderer` | カット start_frame / main_frame PNG 生成（**Identity Stack** で顔保持） | **完了 (2026-04-30)** ✅ | Nanobanana Pro（顔保持の主力） / gpt-image-2 |
+| 8 | `cut-video-renderer` | カット MP4 生成（Multi-shot対応） | **scaffold 完了 (2026-04-30)、API キー受領 → smoke test 待ち** | Kling Omni / Seedance |
+| 9 | `audio-renderer` | セリフ・SFX・BGM 生成（**Skill 3 完成時点で並列起動可能**） | **設計完了 (2026-04-30)、実装待ち** | ElevenLabs（Speech/SFX/Music） |
+| 10 | `drama-editor` | 完パケMP4編集（Remotion） | 設計予定 | Remotion + FFmpeg |
 
-### 1.3 パイプラインフロー図
+#### Identity Stack（Skill 7 採用、v2.1で確立）
+
+主人公キャラ（しょうま投影キャラ）の顔一貫性を保つため、Skill 7 は各カット生成時に **3層 multi-ref** を Pro に注入する：
+1. **source_faces 3〜6枚**（本人顔の生信号）
+2. **Skill 6 の Phase 1 三面図 1枚**（衣装・体格 anchor）
+3. **Skill 6 の location ref 1枚**（背景 anchor）
+
+LoRA/DreamBooth ファインチューン と同じ哲学を multi-ref API で実現。詳細: `skill-designs/skill-7-cut-image-renderer.md` §4。
+
+#### Visual Signature（v2.2で確立、2026-04-30）
+
+Hollywood Cinematic + しょうま独自モチーフを **`docs/visual-signature.md` に Single Source of Truth** として集約。Skill 4/6/7/8/10 がここを参照し、各 prompt 末尾に短縮トークンブロック（`cinematic anamorphic photography ...`）を必ず注入する。
+
+これにより:
+- 1ファイル直すだけで全自動の量産工場の Look が統一・更新される
+- Skill 7/8 の orchestrator は safety net として `cinematic anamorphic photography` アンカー不在時のみ自動 append（二重防止）
+- 「単一光源で隔離」「埃の粒子」「手と目への執着」などしょうま独自モチーフが視覚的指紋として機能
+
+詳細: `docs/visual-signature.md` 全6節、および `docs/automation-plan.md` Phase 2.5。
+
+#### image-to-video frame anchoring（Skill 8 採用、v2.2で確立）
+
+Skill 7 の Identity Stack は静止画用。Skill 8 は **start_frame.png + main_frame.png を keyframe として image-to-video** に渡すことで identity を維持。Skill 7 で確立した face identity がそのまま動画に流れ込む。Multi-shot は Kling Omni で1本生成 → FFmpeg で shot 別に split。詳細: `skill-designs/skill-8-cut-video-renderer.md` §4。
+
+### 1.3 命名規則（v2.0で確立）
+
+- **`-generator`** = 設計Skill：プロンプト・構造を出力、ルールMDのみで動作、課金なし、無限リトライOK
+- **`-renderer`** = 実行Skill：API実行・実アセット生成、Pythonスクリプト中核、課金あり、冪等性必須
+- **`-editor`** = 編集Skill：複数アセットを合成して完パケ生成（drama-editor のみ）
+
+設計と実行を分離する根拠 → `docs/automation-plan.md` 第2節「設計方針」
+
+### 1.4 パイプラインフロー図
 
 ```
 しょうま: キーワード入力（例：「孤独」「再生」）
@@ -98,18 +133,55 @@
       │   environment) │   Style)
       │               │
       ▼               ▼
-  [オペレーター:     [オペレーター:
-   画像生成AI実行]    映像生成AI実行]
-      │               │
-      └───────┬───────┘
-              ▼
-     [エディター: 編集→完パケ→投稿]
+ ┌──────────────┐ ┌──────────────┐
+ │ Skill 7      │ │ Skill 8      │
+ │ cut-image-   │ │ cut-video-   │
+ │ renderer     │ │ renderer     │
+ │              │ │ (Multi-shot) │
+ └──────┬───────┘ └──────┬───────┘
+        │ PNG (start/main) │ MP4 (cut+group split)
+        │                  │
+        └────────┬─────────┘
+                 │
+       ┌─────────┴─────────┐
+       │                   │
+       │   並列起点         │
+       ▼                   │
+┌──────────────┐           │
+│ Skill 9      │           │
+│ audio-       │           │
+│ renderer     │ (Skill 3) │
+│ (ElevenLabs) │           │
+└──────┬───────┘           │
+       │ WAV (dialogue/    │
+       │  sfx/bgm)         │
+       └────────┬──────────┘
+                ▼
+        ┌──────────────┐
+        │ Skill 10     │
+        │ drama-editor │
+        │ (Remotion)   │
+        └──────┬───────┘
+               │ 完パケMP4 1080×1920
+               ▼
+        [youtube-uploader（既存global skill）]
+               │
+               ▼
+            YouTube Shorts 投稿完了
 ```
 
-### 1.4 Skill間のデータ受け渡し
+**並列実行ポイント:** Skill 9（audio-renderer）は Skill 3 完成時点で開始可能。Skill 6→7→8 と並列で走らせることで wall-clock を大幅短縮する。
 
-| 渡す側 | 受け取る側 | 渡すデータ |
-|--------|-----------|-----------|
+**自動化タイプ別の起動エントリ:**
+- 上流 1〜5：Claude会話（プロンプトを書く）
+- 下流 6〜10：Pythonスクリプト（`scripts/render_*.py` を CLI 経由で叩く、または Phase 6 で `run_pipeline.py` から自動連鎖）
+
+### 1.5 Skill間のデータ受け渡し
+
+**設計Skill間 (Skill 1〜5):**
+
+| 渡す側 → 受け取る側 | 渡すデータ |
+|--------|-----------|
 | Skill 1 → Skill 2 | ログライン、参考作品、使用する象徴 |
 | Skill 2 → Skill 2.5 | 抽象脚本（プロット、感情アーク、必要キャラ数） |
 | Skill 2 → Skill 3 | 抽象脚本（3幕構成、形式指定） |
@@ -119,55 +191,94 @@
 | Skill 3 → Skill 5 | 完全脚本（ト書き、動き、感情指示） |
 | Skill 4 → Skill 5 | 各カットのstart_frame/main_frame/environment情報 |
 
+**設計→実行のブリッジ:** 設計Skill出力は `productions/{slug}/00_inputs/` に snapshot され、実行Skillはこれを **verbatim** に消費する：
+
+| ファイル | 出力元 | 消費先 |
+|---------|--------|--------|
+| `00_inputs/world.md` | Skill 2.5 | Skill 6（characters/locations の image_prompt 抽出） |
+| `00_inputs/full-script.md` | Skill 3 | Skill 9（dialogue/SFX/visibility抽出） |
+| `00_inputs/image-prompts.yaml` | Skill 4 | Skill 7（cut別 start/main プロンプト + ref tag解決） |
+| `00_inputs/video-prompts.md` | Skill 5 | Skill 8（EN版を engine input として使用） |
+
+**実行Skill間 (Skill 6〜10):** すべて `manifest.json` 経由。直接渡しはしない。
+
+| 産出 | 場所 | 消費 |
+|------|------|------|
+| キャラ/ロケ参照PNG | `manifest.characters[*].phases[*].ref_image` / `manifest.locations[*].ref_image` | Skill 7 が `<<<character>>>` `<<<location>>>` タグ解決時に参照 |
+| カット静止画PNG | `manifest.cuts[*].images.{start_frame, main_frame}` | Skill 8 が `<<<image_1>>>` 等のスロット解決 |
+| カット映像MP4 | `manifest.cuts[*].video` / `manifest.groups[*].split_videos` | Skill 10 が timeline.json 構築 |
+| 音声WAV | `manifest.cuts[*].audio.*` / `manifest.groups[*].bgm` | Skill 10 がトラック配置 |
+
 ---
 
 ## 2. フォルダ構造
 
 ```
-~/.claude/skills/
-├── story-idea-generator/
-│   ├── SKILL.md
-│   └── references/
-│       ├── shouma-philosophy.md
-│       └── imprint-scoring-guide.md
+.claude/skills/                    ← プロジェクト直下（v2.0でglobal→localに移管）
+├── story-idea-generator/          [Skill 1]
+├── abstract-script-writer/        [Skill 2]
+├── world-designer/                [Skill 2.5]
+├── full-script-writer/            [Skill 3]
+├── image-prompt-generator/        [Skill 4]
+├── video-prompt-generator/        [Skill 5]
 │
-├── abstract-script-writer/
+├── world-asset-renderer/          [Skill 6 — 新規]
 │   ├── SKILL.md
+│   ├── scripts/
+│   │   ├── render_references.py
+│   │   └── engines/
+│   │       ├── nanobanana.py
+│   │       └── gpt_image_2.py
 │   └── references/
-│       ├── shouma-philosophy.md
-│       ├── story-structures.md
-│       └── emotion-arc-patterns.md
+│       ├── nanobanana.md
+│       └── gpt-image-2.md
 │
-├── world-designer/
+├── cut-image-renderer/            [Skill 7 — 設計予定]
 │   ├── SKILL.md
-│   └── references/
-│       ├── shouma-philosophy.md
-│       ├── character-depth-guide.md
-│       └── location-design-guide.md
+│   ├── scripts/
+│   │   ├── render_cut_images.py
+│   │   └── engines/{nanobanana,gpt_image_2}.py
+│   └── references/{nanobanana,gpt-image-2}.md
 │
-├── full-script-writer/
+├── cut-video-renderer/            [Skill 8 — scaffold 完了 (2026-04-30)]
 │   ├── SKILL.md
-│   └── references/
-│       ├── bible-vertical-short.md    ← 縦型ショートドラマの聖書
-│       ├── bible-drama-30min.md       ← 将来追加
-│       └── bible-movie.md            ← 将来追加
+│   ├── scripts/
+│   │   ├── render_videos.py       ← orchestrator
+│   │   ├── split_multishot.sh     ← FFmpeg stream-copy で shot 別分割
+│   │   └── engines/{kling_omni,seedance}.py
+│   └── references/{kling-omni,seedance}.md
 │
-├── image-prompt-generator/
+├── audio-renderer/                [Skill 9 — 設計予定]
 │   ├── SKILL.md
-│   └── references/
-│       └── image-prompt-best-practices.md
+│   ├── scripts/
+│   │   ├── generate_dialogue.py
+│   │   ├── generate_sfx.py
+│   │   ├── generate_bgm.py
+│   │   └── elevenlabs_client.py
+│   └── references/elevenlabs.md
 │
-└── video-prompt-generator/
+└── drama-editor/                  [Skill 10 — 設計予定]
     ├── SKILL.md
+    ├── scripts/
+    │   ├── build_timeline.py
+    │   ├── render.sh
+    │   └── burn_subtitles.sh
+    ├── remotion-project/          ← Remotion v4 プロジェクト
     └── references/
-        ├── kling-prompt-guide.md      ← Klingのプロンプト構文ガイド
-        ├── sora-prompt-guide.md       ← 将来追加
-        └── runway-prompt-guide.md     ← 将来追加
+        ├── remotion-multitrack.md
+        └── subtitle-policy.md
 ```
+
+**プロジェクト共有モジュール:**
+- `lib/manifest.py` + `lib/manifest.schema.json` — 全実行Skillが import する manifest IO ライブラリ
+- `scripts/new_production.sh` — 作品スキャフォルダ
+- `productions/YYYY/MM/{slug}/` — 作品アセット蓄積構造
 
 ---
 
 ## 3. 構築優先順位
+
+### 3.1 設計Skill群（Skill 1〜5、v1.0で実装済み）
 
 | 順番 | Skill | 理由 |
 |------|-------|------|
@@ -177,6 +288,24 @@
 | 4th | Skill 1 `story-idea-generator` | 上流だが、初期はしょうまが手動でネタを出しても回る |
 | 5th | Skill 4 `image-prompt-generator` | Skill 3の完全脚本がないと動かない |
 | 6th | Skill 5 `video-prompt-generator` | Skill 4の画像がないと動かない |
+
+### 3.2 実行Skill群（Skill 6〜10、v2.0で構築中）
+
+しょうま指定優先順位通りに 1→5 で進める。`docs/automation-plan.md` 第6節「ビルドフェーズ」に対応：
+
+| Phase | Skill | 状態 |
+|-------|-------|------|
+| Phase 0 | 基盤（lib/manifest.py + scripts/new_production.sh） | ✅ 完了 (2026-04-27) |
+| Phase 1 | Skill 6 `world-asset-renderer` | ✅ 完了 (2026-04-29) |
+| Phase 1.5 | Nanobanana Pro 移行 + Identity Stack 採用 | ✅ 完了 (2026-04-29) |
+| Phase 2 | Skill 7 `cut-image-renderer` | ✅ 完了 (2026-04-30) |
+| Phase 2.5 | Visual Signature SSoT 確立 | ✅ 完了 (2026-04-30) |
+| Phase 3 | Skill 8 `cut-video-renderer` | scaffold 完了 (2026-04-30)、API キー受領 → smoke test 待ち |
+| Phase 4 | Skill 9 `audio-renderer`（Phase 3 と並列実行可） | 設計完了 (2026-04-30)、実装待ち |
+| Phase 5 | Skill 10 `drama-editor`（Remotion） | 設計予定 |
+| Phase 6 | `scripts/run_pipeline.py` で完全自律駆動 | 未着手 |
+
+各 Phase の詳細は `docs/automation-plan.md` を参照。
 
 ---
 
@@ -256,17 +385,20 @@ SKILL.md内のモード制御記述：
 - 出力して停止。しょうまの承認を待て
 ```
 
-### 5.4 自律版で各Skillに追加されるscripts/
+### 5.4 v2.0 での設計変更：renderer Skillへの分離
 
-| Skill | scripts/に追加されるもの | API接続先 |
-|-------|----------------------|----------|
-| Skill 1 | なし（出力はテキスト。自動で次へ渡すのみ） | — |
-| Skill 2 | なし（同上） | — |
-| Skill 2.5 | `generate-reference-images.py` | Nanobananapro API（画像生成） |
-| Skill 3 | なし（出力はテキスト） | — |
-| Skill 4 | `generate-cut-images.py` | Nanobananapro API（画像生成） |
-| Skill 5 | `generate-cut-videos.py` | Kling API（映像生成） |
-| 共通 | `call-next-skill.py` | Claude API（次Skill呼び出し） |
+v1.0 では「自律モード時に設計Skillに scripts/ を追加して API 連鎖する」設計だった（下表）。
+v2.0 では設計と実行を**完全に別Skill**に分離し、SKILL.md の二重人格化を回避：
+
+| 旧設計（v1.0、不採用） | 新設計（v2.0、現行） |
+|-----|-----|
+| Skill 2.5 + scripts/generate-reference-images.py | **Skill 6 `world-asset-renderer`（独立Skill）** |
+| Skill 4 + scripts/generate-cut-images.py | **Skill 7 `cut-image-renderer`（独立Skill）** |
+| Skill 5 + scripts/generate-cut-videos.py | **Skill 8 `cut-video-renderer`（独立Skill）** |
+| (なし) | **Skill 9 `audio-renderer`（独立Skill）** |
+| (なし) | **Skill 10 `drama-editor`（独立Skill）** |
+
+分離の根拠：(a)実行モデルが違う、(b)ライフサイクルが違う、(c)失敗コストが違う、(d)オペ動線が違う。詳細は `docs/automation-plan.md` 第2節。
 
 ### 5.5 人間監査版の設計原則：プロットとキャラの反復創作
 
@@ -302,9 +434,21 @@ SKILL.md内のモード制御記述：
 ---
 
 *各Skillの詳細設計は個別ファイルを参照：*
+
+**設計Skill (v1.0):**
 - `skill-1-story-idea-generator.md`
 - `skill-2-abstract-script-writer.md`
 - `skill-2.5-world-designer.md`
 - `skill-3-full-script-writer.md`
 - `skill-4-image-prompt-generator.md`
 - `skill-5-video-prompt-generator.md`
+
+**実行Skill (v2.0):**
+- `skill-6-world-asset-renderer.md` ← 完成
+- `skill-7-cut-image-renderer.md` ← 着手前
+- `skill-8-cut-video-renderer.md` ← 着手前
+- `skill-9-audio-renderer.md` ← 着手前
+- `skill-10-drama-editor.md` ← 着手前
+
+**プロジェクト全体計画:**
+- `docs/automation-plan.md` — 下流自動化の決定版設計

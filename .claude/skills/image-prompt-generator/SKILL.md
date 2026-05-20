@@ -28,11 +28,25 @@ description: >
 
 したがって、プロンプトのテキスト部分でキャラの容姿や空間の見た目を再記述してはならない。代わりにタグ参照（`<<<character:名前:phase_id>>>` `<<<location:location_id>>>`）で素材を指定し、テキスト部分にはそのカット固有の差分情報（ポーズ・表情・構図・カメラ・光の変化・スタイル）のみを記述する。
 
+### Visual Signature 規律（しょうま視覚的署名の自動注入）
+
+**全カットの `start_frame.prompt` / `main_frame.prompt` の最末尾に、`docs/visual-signature.md` 第1節の短縮トークンブロックを必ずそのまま append すること。**
+
+これは Hollywood Cinematic + しょうま独自モチーフ（単一光源で隔離・埃の粒子・手と目への執着・後ろ姿・暖寒対比）を全自動の量産工場で常に画面に出すための **Single Source of Truth** 戦略。
+
+参照: `docs/visual-signature.md` 第4節 — 各 Skill での適用方法。
+
+**運用ルール:**
+- 短縮トークンの中身は `docs/visual-signature.md` を都度読んで取得（ハードコード禁止）。
+- 既に prompt 末尾に `cinematic anamorphic photography` アンカーがある場合は二重注入しない。
+- Skill 7 (cut-image-renderer) の orchestrator にも safety net があるが、Skill 4 段階で確実に注入することで「作品ごとにブレない」品質を担保する。
+
 ## References
 
 作業開始前に以下を読み込め：
 
 1. `references/image-prompt-best-practices.md` — プロンプトの書き方、ネガティブプロンプトのパターン、スタイル語彙集
+2. `docs/visual-signature.md` — Visual Signature の Single Source of Truth。第1節の短縮トークンを各カット prompt 末尾に注入する
 
 ## Workflow
 

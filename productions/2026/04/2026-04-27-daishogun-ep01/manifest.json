@@ -1,0 +1,899 @@
+{
+  "production_id": "2026-04-27-daishogun-ep01",
+  "title": "大将軍の初陣 第1話",
+  "format": "vertical-short",
+  "language_target": "JA",
+  "subtitle_policy": {
+    "burn": [
+      "ja"
+    ],
+    "sidecar": [
+      "ja"
+    ]
+  },
+  "created_at": "2026-04-28T10:22:17+00:00",
+  "stages": {
+    "references": {
+      "status": "complete",
+      "engine": "nanobanana",
+      "mode": null,
+      "started_at": "2026-04-28T14:34:42+00:00",
+      "completed_at": "2026-04-29T07:09:16+00:00",
+      "error": null
+    },
+    "cut_images": {
+      "status": "complete",
+      "engine": "nanobanana",
+      "mode": null,
+      "started_at": "2026-04-30T03:38:45+00:00",
+      "completed_at": "2026-04-30T06:19:13+00:00",
+      "error": null
+    },
+    "cut_videos": {
+      "status": "pending",
+      "engine": null,
+      "mode": null,
+      "started_at": null,
+      "completed_at": null,
+      "error": null
+    },
+    "audio": {
+      "status": "pending",
+      "engine": null,
+      "mode": null,
+      "started_at": null,
+      "completed_at": null,
+      "error": null
+    },
+    "edit": {
+      "status": "pending",
+      "engine": null,
+      "mode": null,
+      "started_at": null,
+      "completed_at": null,
+      "error": null
+    },
+    "upload": {
+      "status": "pending",
+      "engine": null,
+      "mode": null,
+      "started_at": null,
+      "completed_at": null,
+      "error": null
+    }
+  },
+  "characters": [
+    {
+      "name": "shoma",
+      "display_name": "匠瞬",
+      "voice_id": null,
+      "phases": [
+        {
+          "phase_id": "phase_01_slave",
+          "ref_image": "10_references/characters/shoma__phase_01_slave.png",
+          "engine": "nanobanana",
+          "generated_at": "2026-04-29T07:08:08+00:00"
+        },
+        {
+          "phase_id": "phase_02_footsoldier",
+          "ref_image": "10_references/characters/shoma__phase_02_footsoldier.png",
+          "engine": "nanobanana",
+          "generated_at": "2026-04-29T07:09:16+00:00"
+        }
+      ]
+    },
+    {
+      "name": "chun",
+      "display_name": "春",
+      "voice_id": null,
+      "phases": [
+        {
+          "phase_id": "phase_01_chun_young",
+          "ref_image": "10_references/characters/chun__phase_01_chun_young.png",
+          "engine": "gpt-image-2",
+          "generated_at": "2026-04-28T14:55:22+00:00"
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "loc_id": "loc_01_slave_quarters",
+      "ref_image": "10_references/locations/loc_01_slave_quarters.png",
+      "engine": "gpt-image-2",
+      "generated_at": "2026-04-28T14:59:12+00:00"
+    },
+    {
+      "loc_id": "loc_02_camp_night",
+      "ref_image": "10_references/locations/loc_02_camp_night.png",
+      "engine": "gpt-image-2",
+      "generated_at": "2026-04-28T15:38:09+00:00"
+    },
+    {
+      "loc_id": "loc_03_battlefield_plains",
+      "ref_image": "10_references/locations/loc_03_battlefield_plains.png",
+      "engine": "gpt-image-2",
+      "generated_at": "2026-04-28T15:38:37+00:00"
+    }
+  ],
+  "cuts": [
+    {
+      "cut_id": "1-S1-C4",
+      "duration_sec": 4.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S1-C4/start_frame.png",
+        "main_frame": "20_cut_images/1-S1-C4/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "archived_pre_signature:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T03:41:59+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "archived_pre_signature:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T03:42:42+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:25:32+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:26:15+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "ECU on slave figure's eyes after rising from muddy water, then pan down to hand picking up the shoe",
+      "phase_id": "phase_01_slave"
+    },
+    {
+      "cut_id": "1-S1-C1",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S1-C1/start_frame.png",
+        "main_frame": "20_cut_images/1-S1-C1/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:36:31+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:37:12+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "Muddy hand polishing a leather shoe in a dark slave quarter",
+      "phase_id": "phase_01_slave"
+    },
+    {
+      "cut_id": "1-S1-C2",
+      "duration_sec": 2.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S1-C2/start_frame.png",
+        "main_frame": "20_cut_images/1-S1-C2/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:37:56+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:38:42+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "Full body of slave figure kneeling in earthen slave quarters, face in shadow",
+      "phase_id": "phase_01_slave"
+    },
+    {
+      "cut_id": "1-S1-C3",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S1-C3/start_frame.png",
+        "main_frame": "20_cut_images/1-S1-C3/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:39:22+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:40:03+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "Booted foot kicks the slave figure in the side; another hand grabs hair and pushes face into a bucket",
+      "phase_id": "phase_01_slave"
+    },
+    {
+      "cut_id": "1-S2-C1",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S2-C1/start_frame.png",
+        "main_frame": "20_cut_images/1-S2-C1/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:40:49+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:41:27+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "Master figure's backlit silhouette and recruiter exchange silver coins; slave figure crouched in lower corner",
+      "phase_id": "phase_01_slave"
+    },
+    {
+      "cut_id": "1-S2-C2",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S2-C2/start_frame.png",
+        "main_frame": "20_cut_images/1-S2-C2/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:42:12+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:43:04+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "Slaves crammed into a cart on a dusty road, gate closing in the background",
+      "phase_id": "phase_01_slave"
+    },
+    {
+      "cut_id": "1-S2-C3",
+      "duration_sec": 2.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S2-C3/start_frame.png",
+        "main_frame": "20_cut_images/1-S2-C3/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:43:49+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:44:30+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "INSERT extreme close-up of branded forearm; sun crosses the slave brand",
+      "phase_id": "phase_01_slave"
+    },
+    {
+      "cut_id": "1-S2-C4",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S2-C4/start_frame.png",
+        "main_frame": "20_cut_images/1-S2-C4/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:45:22+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:46:15+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "Wide military camp at night; slave-turned-conscript figure given armor and sword",
+      "phase_id": "phase_02_footsoldier"
+    },
+    {
+      "cut_id": "1-S2-C5",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S2-C5/start_frame.png",
+        "main_frame": "20_cut_images/1-S2-C5/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:47:04+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:47:43+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "Conscript figure sitting alone at a campfire, knees drawn up, no firelight in his eyes",
+      "phase_id": "phase_02_footsoldier"
+    },
+    {
+      "cut_id": "1-S2-C6",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S2-C6/start_frame.png",
+        "main_frame": "20_cut_images/1-S2-C6/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:48:32+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:49:22+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "A burly young soldier sits down beside the lone conscript at the fire; size contrast",
+      "phase_id": "phase_02_footsoldier / phase_01_chun_young"
+    },
+    {
+      "cut_id": "1-S3-C1",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S3-C1/start_frame.png",
+        "main_frame": "20_cut_images/1-S3-C1/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:49:58+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:50:29+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "CU of the burly soldier's face, illuminated by firelight, looking at his neighbor",
+      "phase_id": "phase_01_chun_young"
+    },
+    {
+      "cut_id": "1-S3-C2",
+      "duration_sec": 4.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S3-C2/start_frame.png",
+        "main_frame": "20_cut_images/1-S3-C2/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:51:22+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:52:13+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "CU of the lone conscript's face, asked his name for the first time",
+      "phase_id": "phase_02_footsoldier"
+    },
+    {
+      "cut_id": "1-S3-C3",
+      "duration_sec": 2.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S3-C3/start_frame.png",
+        "main_frame": "20_cut_images/1-S3-C3/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:52:55+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:53:46+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "Two-shot from the side: burly soldier waiting patiently beside the lone conscript",
+      "phase_id": "phase_02_footsoldier / phase_01_chun_young"
+    },
+    {
+      "cut_id": "1-S3-C4",
+      "duration_sec": 5.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S3-C4/start_frame.png",
+        "main_frame": "20_cut_images/1-S3-C4/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:54:32+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:55:15+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "CU of the lone conscript speaking his name for the first time",
+      "phase_id": "phase_02_footsoldier"
+    },
+    {
+      "cut_id": "1-S3-C5",
+      "duration_sec": 4.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S3-C5/start_frame.png",
+        "main_frame": "20_cut_images/1-S3-C5/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:55:57+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:57:02+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "CU of burly soldier reacting; cut to INSERT of the conscript's eye reflecting firelight",
+      "phase_id": "phase_01_chun_young"
+    },
+    {
+      "cut_id": "1-S3-C6",
+      "duration_sec": 2.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S3-C6/start_frame.png",
+        "main_frame": "20_cut_images/1-S3-C6/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:57:53+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:58:29+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "INSERT of the conscript's branded hand slowly closing into a fist",
+      "phase_id": "phase_02_footsoldier"
+    },
+    {
+      "cut_id": "1-S3-C7",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S3-C7/start_frame.png",
+        "main_frame": "20_cut_images/1-S3-C7/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:59:13+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T05:59:59+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "LS of the camp coming alive at pre-dawn; both figures still seated, looking toward the horizon",
+      "phase_id": "phase_02_footsoldier / phase_01_chun_young"
+    },
+    {
+      "cut_id": "1-S3-C8",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S3-C8/start_frame.png",
+        "main_frame": "20_cut_images/1-S3-C8/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:00:31+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:01:11+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "Group G1 Shot A - CU profile of the burly soldier asking 'are you scared?'",
+      "phase_id": "phase_01_chun_young",
+      "group_id": "G1",
+      "shot_label": "A"
+    },
+    {
+      "cut_id": "1-S3-C9",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S3-C9/start_frame.png",
+        "main_frame": "20_cut_images/1-S3-C9/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:01:53+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:02:32+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "Group G1 Shot B - CU profile of the lone conscript answering 'scared'",
+      "phase_id": "phase_02_footsoldier",
+      "group_id": "G1",
+      "shot_label": "B"
+    },
+    {
+      "cut_id": "1-S3-C10",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S3-C10/start_frame.png",
+        "main_frame": "20_cut_images/1-S3-C10/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:03:17+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:04:10+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "Low-angle 2S; both figures stand up together as dawn breaks",
+      "phase_id": "phase_02_footsoldier / phase_01_chun_young"
+    },
+    {
+      "cut_id": "1-S4-C1",
+      "duration_sec": 2.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S4-C1/start_frame.png",
+        "main_frame": "20_cut_images/1-S4-C1/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:04:44+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:05:17+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "LS overhead → crash zoom into a violent battlefield",
+      "phase_id": "phase_02_footsoldier"
+    },
+    {
+      "cut_id": "1-S4-C2",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S4-C2/start_frame.png",
+        "main_frame": "20_cut_images/1-S4-C2/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:06:03+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:07:02+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "MS - the lone soldier frozen in fear; the burly soldier slaps his back",
+      "phase_id": "phase_02_footsoldier / phase_01_chun_young"
+    },
+    {
+      "cut_id": "1-S4-C3",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S4-C3/start_frame.png",
+        "main_frame": "20_cut_images/1-S4-C3/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:07:49+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:08:47+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "MS tracking - both running through chaos; the lone soldier swings sword and kills for the first time",
+      "phase_id": "phase_02_footsoldier / phase_01_chun_young"
+    },
+    {
+      "cut_id": "1-S4-C4",
+      "duration_sec": 2.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S4-C4/start_frame.png",
+        "main_frame": "20_cut_images/1-S4-C4/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:09:42+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:10:30+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "CU - blood spatter hits the lone soldier's face; he drops to knees and vomits",
+      "phase_id": "phase_02_footsoldier"
+    },
+    {
+      "cut_id": "1-S4-C5",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S4-C5/start_frame.png",
+        "main_frame": "20_cut_images/1-S4-C5/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:11:22+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:12:19+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "MS 2S - burly soldier yanking the lone one back to his feet; both stained with blood",
+      "phase_id": "phase_02_footsoldier / phase_01_chun_young"
+    },
+    {
+      "cut_id": "1-S4-C6",
+      "duration_sec": 3.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S4-C6/start_frame.png",
+        "main_frame": "20_cut_images/1-S4-C6/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:13:13+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:14:01+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "LS crane-up over the battlefield's aftermath; both seated among the dead",
+      "phase_id": "phase_02_footsoldier / phase_01_chun_young"
+    },
+    {
+      "cut_id": "1-S4-C7",
+      "duration_sec": 5.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S4-C7/start_frame.png",
+        "main_frame": "20_cut_images/1-S4-C7/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:14:51+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:15:46+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "Group G2 Shot A - ECU of bloodied hand gripping a sword hilt",
+      "phase_id": "phase_02_footsoldier",
+      "group_id": "G2",
+      "shot_label": "A"
+    },
+    {
+      "cut_id": "1-S4-C8",
+      "duration_sec": 5.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S4-C8/start_frame.png",
+        "main_frame": "20_cut_images/1-S4-C8/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:16:43+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:17:34+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "Group G2 Shot B - MS to LS crane-up; lone soldier's face looking up; light breaks through",
+      "phase_id": "phase_02_footsoldier",
+      "group_id": "G2",
+      "shot_label": "B"
+    },
+    {
+      "cut_id": "1-S4-C9",
+      "duration_sec": 4.0,
+      "images": {
+        "start_frame": "20_cut_images/1-S4-C9/start_frame.png",
+        "main_frame": "20_cut_images/1-S4-C9/main_frame.png"
+      },
+      "history": [
+        {
+          "stage": "cut_images:start_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:18:14+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        },
+        {
+          "stage": "cut_images:main_frame",
+          "engine": "nanobanana",
+          "ts": "2026-04-30T06:19:13+00:00",
+          "status": "ok",
+          "cost_usd": 0.134
+        }
+      ],
+      "scene": "2S backs of both figures; INSERT of two trembling hands side by side",
+      "phase_id": "phase_02_footsoldier / phase_01_chun_young"
+    }
+  ],
+  "groups": [],
+  "total_cost_usd": 8.665
+}
